@@ -13,8 +13,6 @@
 
 Capstone project, Team 219, School of Computer Science and AI, SR University, Warangal.
 
-**Contents:** [Overview](#overview) · [How it works](#how-it-works) · [Results](#results) · [Quick start](#quick-start) · [API](#api) · [Settings](#settings) · [Repository structure](#repository-structure) · [Privacy](#privacy-and-data) · [Team](#team)
-
 ---
 
 ## Overview
@@ -90,9 +88,7 @@ pip install -r requirements.txt
 python server.py
 ```
 
-Your browser opens http://127.0.0.1:8000 by itself. Upload a retinal photograph to see the grade, the confidence, the stage probabilities and the heat map, or a deferral message. Stop the server with `Ctrl+C`.
-
-It runs on CPU, and uses a GPU automatically when one is present.
+Then open http://127.0.0.1:8000 and upload a retinal photograph.
 
 ## API
 
@@ -118,16 +114,6 @@ curl -F "file=@retina.jpg" http://127.0.0.1:8000/api/predict
 
 </details>
 
-## Settings
-
-At the top of `engine.py`:
-
-| Setting | Meaning |
-|---|---|
-| `TEMPS` | Per-model temperatures, fitted on the EyePACS validation set |
-| `TE` | Extra temperature applied to the ensemble |
-| `TAU = 0.5013` | Deferral threshold (defer when confidence is below 0.4987) |
-
 ## Repository structure
 
 ```
@@ -142,21 +128,11 @@ dr-defer/
     └── index.html     web interface
 ```
 
-## Live demo
-
-The same engine runs as a public web app on a Hugging Face Space (CPU): **https://huggingface.co/spaces/ujwalreddy18/dr-defer**
-
-A grade can take a few seconds on CPU. Please do not upload real patient data to the public demo.
-
 ## Privacy and data
 
 - Uploaded images are processed in memory and are never saved.
 - The local server listens on `127.0.0.1` only. Do not expose it publicly with real patient data.
 - The training images are not included. The models were trained on the Kaggle EyePACS Diabetic Retinopathy Detection data and externally tested on APTOS 2019. Both are used under their competition terms, which restrict redistribution of the images.
-
-## Tech stack
-
-Python, PyTorch, timm (EfficientNet-B0), OpenCV, NumPy, Pillow, FastAPI, Uvicorn, HTML/CSS/JavaScript, Kaggle notebooks for training, Hugging Face Spaces for hosting.
 
 ## Team
 
